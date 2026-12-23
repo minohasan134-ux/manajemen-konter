@@ -5,40 +5,39 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
-
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
-
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 21
-
       - name: Install dependencies
         run: npm install --no-audit --no-fund
-
       - name: Add Android platform
         run: npx cap add android
-
-      - name: Generate Android app icons
+      - name: Generate Android launcher icons
         run: npx --yes @capacitor/assets generate --android
-
-      - name: Sync Capacitor
+      - name: Verify generated launcher resources
+        run: |
+          test -n "$(find android/app/src/main/res -type f \( -name 'ic_launcher.png' -o -name 'ic_launcher_foreground.png' -o -name 'ic_launcher_round.png' \) -print -quit)"
+          find android/app/src/main/res -type f \( -name 'ic_launcher*.png' -o -name 'ic_launcher*.xml' \) -print
+      - name: Sync Capacitor web assets
         run: npx cap sync android
-
       - name: Build debug APK
         working-directory: android
-        run: ./gradlew assembleDebug
-
+        run: ./gradlew clean assembleDebug
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
