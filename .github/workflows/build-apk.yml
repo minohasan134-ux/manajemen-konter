@@ -25,6 +25,8 @@ jobs:
           java-version: 21
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Bundle printer plugin
+        run: npx esbuild node_modules/@capgo/capacitor-printer/dist/esm/index.js --bundle --format=iife --global-name=PrinterModule --outfile=www/printer.bundle.js
       - name: Add Android platform
         run: npx cap add android
       - name: Generate Android launcher icons
