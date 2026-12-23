@@ -1,0 +1,9 @@
+{
+  "appId": "com.andrisyarif.manajemenkonter",
+  "appName": "Manajemen Konter",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}
